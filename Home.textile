@@ -73,10 +73,16 @@ m. Start your VM from the Oracle VM Virtual Machine Manager.
 n. As your master vm is starting, you will be prompted, and this is where you will choose your Ubuntu24.
 o. Select Startup Disk page
 i. Click on the folder icon and then the + icon on the next page and go to where you download the ubuntu24 .iso file.
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/loadISO-3a.png!
+
+
 ii. A dialogue display will appear.  Follow the prompts and enter the values listed below or in the images.
 Choose “Try or Install Ubuntu Server”, it will run for a bit and it will produce a ton of output, you will see green OK’s 
 throughout. 
 NOTE: toggle through on the open screen using your up and down arrows.  Use Enter when you land on the desired prompt/line/area.
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/installSetup-3b.png!
+
+
 iii.	Choose the following while in the Ubuntu install screen.  You will see an orange border.
 
 1. Language: choose your desired language.  It should be defaulted to English if so, then just it Enter. Arrow up or down to 
@@ -124,15 +130,20 @@ f. Arrow to Done and Enter
 
 16. You will get a big dump of info after rebooting, host keys and such..  Just Enter when the dump stops.  You will end up 
 at the master login screen.
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/loginScreen-3c.png!
+--------
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/LoggedIn-3d.png!
 
 17. IMPORTAT:  Repeat “ALL STEPS 2 more times” starting from bullet B2c to B2o to create worker1 and worker2 vm’s. Tip: don’t 
 continue on until you’ve completed this bullet 17 step.  Trust me…  
 
 =================================================================
+
 C. Installing Kubernetes Cluster:
 Assumptions: You have your master, worker1 and worker2 vm’s are running.
 NOTE: Pay close attention to line items where I mention ON ALL NODES, this means run the command on master, worker1 and worker2
 ======================================================================
+===  RUN THE BELOW STEPS ON ALL NODES master, worker1, worker2 =======
 ======================================================================
 ######master =  IPv4 address for enp0s8: 192.168.1.60 k8master.tj.net
 ######worker1= IPv4 address for enp0s8: 192.168.1.61 k8worker1.tj.net
@@ -140,52 +151,64 @@ NOTE: Pay close attention to line items where I mention ON ALL NODES, this means
 ## Run below commands on ALL NODES
 chris@k8master:~$ sudo hostnamectl set-hostname "k8master.tj.net"
 chris@k8master:~$ exec bash
+
 ##add to /etc/hosts file on each node.
 chris@k8master:~$ sudo vi /etc/hosts
 192.168.1.60 k8master.tj.net
 192.168.1.61 k8worker1.tj.net
 192.168.1.62 k8worker2.tj.net
-sudo swapoff -a
+
+---
+chris@k8master:~$ sudo swapoff -a
 chris@k8master:~$ sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
 
+---
 chris@k8master:~$ sudo tee /etc/modules-load.d/containerd.conf <<EOF
 overlay
 br_netfilter
 EOF
 
+---
 chris@k8master:~$ sudo modprobe overlay
+---
 chris@k8master:~$ sudo modprobe br_netfilter
-
+---
 chris@k8master:~$ sudo tee /etc/sysctl.d/kubernetes.conf <<EOF
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
 
+---
 chris@k8master:~$ sudo sysctl --system
 
+---
 ## install containerd run time on all nodes
 chris@k8master:~$ sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
 
+---
 chris@k8master:~$ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/docker.gpg
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-
+---
+chris@k8master:~$ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+---
 chris@k8master:~$ sudo apt update
+---
 chris@k8master:~$ sudo apt install -y containerd.io
-
+---
 chris@k8master:~$ containerd config default | sudo tee /etc/containerd/config.toml >/dev/null 2>&1
+---
 chris@k8master:~$ sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
 
-## Restart, enable and verify containerd service
+## Restart, enable and verify containerd service ON ALL NODES
 chris@k8master:~$ sudo systemctl restart containerd
 chris@k8master:~$ sudo systemctl enable containerd
 chris@k8master:~$ sudo systemctl status containerd
-----
+---
 
 ## Execute below commands to add apt repository for Kubernetes on all nodes
 chris@k8master:~$ curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
 chris@k8master:~$ sudo apt-add-repository "deb http://apt.kubernetes.io/ kubernetes-xenial main"
-----
+---
 
 ## Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all the nodes
 chris@k8master:~$ sudo apt update
