@@ -31,7 +31,7 @@ a. Download Ubuntu22.04.1 .iso into your Downloads Folder
 b. Create a directory called: ubuntu24
 Example:  /Users/ubuntu24
 c. Bring up Oracle VM Virtual Box Manager click on “New”
-https://github.com/cjtijerina/k8-createTestBed/blob/main/oracleVMManager1a.png
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/oracleVMManager1a.png!
 
 
 
@@ -55,6 +55,11 @@ g. You will see your “master” vm in Powered Off mode.
 
 h. We need to make some modifications before we start the “master” vm.
 i. With master node highlighted in your Oracle VM Virtual Box Manager.  Click on Settings.
+????
+
+
+
+
 j. In System -> Processor tab up the Processor from 1 to 3 and click ok
 NOTE: for worker1 and worker2, choose 2 cpu’s.
 k. Click on Network and add a NAT adapter in Adapter 1 tab
