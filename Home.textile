@@ -31,6 +31,8 @@ a. Download Ubuntu22.04.1 .iso into your Downloads Folder
 b. Create a directory called: ubuntu24
 Example:  /Users/ubuntu24
 c. Bring up Oracle VM Virtual Box Manager click on “New”
+
+
 d. Create a VM called “master”
 Name: master
 Machine Folder: C:\Users\ubuntu24    ##same directory you created earlier
