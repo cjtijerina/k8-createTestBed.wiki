@@ -43,6 +43,7 @@ Version: Ubuntu (64-bit)
 !https://github.com/cjtijerina/k8-createTestBed/blob/main/CreateVirtualMachine1b.png!
 
 e. Up the memory from default of 1024 to 3024
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/CreateVirtualMachineMemorySize-1c.png!
 f. For Hard Disk choose “Create a virtual disk now”
 i. Choose for Hard disk file type: VDI
 ii. For Storage on physical hard disk, choose: Dynamically allocated
