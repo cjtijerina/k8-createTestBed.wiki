@@ -55,15 +55,20 @@ g. You will see your “master” vm in Powered Off mode.
 
 h. We need to make some modifications before we start the “master” vm.
 i. With master node highlighted in your Oracle VM Virtual Box Manager.  Click on Settings.
-????
-
-
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/settingsMaster-2a.png!
 
 
 j. In System -> Processor tab up the Processor from 1 to 3 and click ok
 NOTE: for worker1 and worker2, choose 2 cpu’s.
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/settingsMasterCPU-2b.png!
+
+
 k. Click on Network and add a NAT adapter in Adapter 1 tab
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/setNetworkAdapterNAT-2c.png!
+
 l. In the Adapter 2 tab, choose in Attached to: BRIDGED Adapter and leave defaults and click ok.
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/setNetworkAdapterBRIDGED-2d.png!
+
 m. Start your VM from the Oracle VM Virtual Machine Manager.
 n. As your master vm is starting, you will be prompted, and this is where you will choose your Ubuntu24.
 o. Select Startup Disk page
