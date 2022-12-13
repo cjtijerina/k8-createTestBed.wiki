@@ -1,10 +1,11 @@
-Welcome to the k8-createTestBed wiki!
 Creating a Kubernetes Cluster on your very own Windows 10/11 client for self-testing.
 Can be used to prep for the CKA and CKAD certifications.
+======================================================================
 
 A.	Test Bed Requirements:
-1.	Your laptop – This guide will be for Windows 10/11 users.  (for MAC users – to be continued…)
-2.	Oracle VM Box – download oracle vm box: https://www.virtualbox.org/wiki/Downloads
+1. 	Your laptop – This guide will be for Windows 10/11 users.  (for MAC users – to be continued…)
+
+2. 	Oracle VM Box – download oracle vm box: https://www.virtualbox.org/wiki/Downloads
 
 3.	Ubuntu22.04.1 Server “.iso” image – image name: ubuntu-22.04.1-live-server-amd64.iso
 a.	download site: https://ubuntu.com/download/server
@@ -42,13 +43,15 @@ To create a mputty connection to your vm’s, I will show you how to create a co
 
 
 
-
+=================================================================
 B.	Setting up your test bed
 1.	Download and install Oracle VM Box – this is a common exe install, follow defaults
 2.	Download Ununtu22.04.1 Server .iso
-a.	Download Ubuntu22.04.1 .iso into your Downloads Folder
-b.	Create a directory called: ubuntu24
-i.	 Example:  /Users/ubuntu24
+        a.	Download Ubuntu22.04.1 .iso into your Downloads Folder
+        b.	Create a directory called: ubuntu24
+	  Example:  /Users/ubuntu24
+
+=================================================================
 c.	Bring up Oracle VM Virtual Box Manager click on “New”
 
 
@@ -89,8 +92,11 @@ ii.	For Storage on physical hard disk, choose: Dynamically allocated
 iii.	For File location and size up from default value to 20 GB for the “master”
 NOTE: use 15GB for worker1 and worker2 node.
 iv.	Click on Create
+
 g.	You will see your “master” vm in Powered Off mode
+
 h.	We need to make some modifications before we start the “master” vm
+
 i.	With master node highlighted in your Oracle VM Virtual Box Manager.  Click on Settings
 
 
@@ -156,21 +162,31 @@ NOTE: toggle through on the open screen using your up and down arrows.  Use Ente
 
 iii.	Choose the following while in the Ubuntu install screen.  You will see an orange border.
 1.	Language: choose your desired language.  It should be defaulted to English if so, then just it Enter. Arrow up or down to your desired language if default is not desired
+
 2.	Optional, choose using up and down arrows then hit Enter:
 a.	Update to the new installer  ## I choose this, and it will run for a bit.
 b.	Continue without updating
 c.	Back
+
 3.	For Layout and Variant screen, arrow down to Done and hit Enter
+
 4.	Choose Ubuntu Server and it should be defaulted and leave other areas in their default mode and choose Done
+
 5.	Note your Network connections, you should have two
 a.	Enp0s3
 b.	Enp0s8
 c.	Leave as is and Enter on Done
+
 6.	Leave Proxy Address blank which is default Arrow to Done and Enter
+
 7.	Leave Mirror address default Arrow to Done and Enter
+
 8.	On the Guided storage configuration screen, leave defaults.  Arrow down to Done and click Enter
+
 9.	Storage Configuration screen, leave all default values as is, click on Done
+
 10.	On the Confirm destructive action screen, arrow to continue and Enter
+
 11.	On the Profile Setup screen:
 a.	Your Name:  chris
 b.	Your server’s name: master
@@ -178,10 +194,15 @@ c.	Pick a username: chris
 d.	Choose a password: mypassword
 e.	Confirm your password: mypassword
 f.	Arrow to Done and Enter
+
 12.	On the SSH Setup screen, hit Enter when inside the [ ] symbols i.e. [X] .  Arrow down to Done and Enter
+
 13.	On the Featured Server Snaps screen, just skip this and arrow down to Done and Enter
+
 14.	On the Install Complete, Arrow down to Reboot Now and Enter
+
 15.	If ERROR: if you get a “[FAILED] Failed unmounting /cdrom…”, just Enter
+
 16.	You will get a big dump of info after rebooting, host keys and such..  Just Enter when the dump stops.  You will end up at the master login screen.
 
 
@@ -280,9 +301,7 @@ chris@k8master:~$ sudo apt-mark hold kubelet kubeadm kubectl
 ## Note: Remember to change the k8smaster.example.net to your value.
 chris@k8master:~$ sudo kubeadm init --control-plane-endpoint=k8smaster.example.net
 NOTE: You will want to remember the value that is produced in your kubeadm init output, sample below.  Note the value in the red box below.  Take your version and paste into your worker1 and worker2 nodes.
-
-
-	
+=================================================================	
 ##TERMINAL RESPONSE Start
 [bootstrap-token] Creating the "cluster-info" ConfigMap in the "kube-public" namespace
 [kubelet-finalize] Updating "/etc/kubernetes/kubelet.conf" to point to a rotatable kubelet c      lient certificate and key
@@ -318,11 +337,14 @@ sudo kubeadm join k8master.tj.net:6443 --token 4uqe3s.dsfukloaleka43p7 \
 --discovery-token-ca-cert-hash sha256:39d02431c3bbe3a054101c4c98fe1502cd668f1c348a58105869af40d069c28d
 chris@k8master:~$
 ####TERMINAL RESPONSE End
+=================================================================
 
 ## Run commands from above output on master only
 chris@k8master:~$ mkdir -p $HOME/.kube
 chris@k8master:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 chris@k8master:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+=================================================================
 
 ## View cluster and node status on master only
 chris@k8master:~$ kubectl cluster-info
@@ -332,6 +354,8 @@ chris@k8master:~$ kubectl cluster-info
 Kubernetes control plane is running at https://k8master.tj.net:6443
 CoreDNS is running at https://k8master.tj.net:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 
+=================================================================
+
 ## To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 chris@k8master:~$ kubectl get nodes
 ####TERMINAL OUTPUT Start
@@ -339,6 +363,8 @@ NAME              STATUS     ROLES           AGE   VERSION
 k8master.tj.net   NotReady   control-plane   11m   v1.26.0
 chris@k8master:~$
 ####TERMINAL OUTPUT End
+
+=================================================================
 
 ## Join worker1 to cluster – run on worker1 – remember this command is taken from the kubeadm init output.  See red box above
 chris@k8worker1:~$ sudo kubeadm join k8master.tj.net:6443 --token 4uqe3s.dsfukloaleka43p7 \
@@ -348,6 +374,7 @@ chris@k8worker1:~$ sudo kubeadm join k8master.tj.net:6443 --token 4uqe3s.dsfuklo
 chris@k8worker2:~$ sudo kubeadm join k8master.tj.net:6443 --token 4uqe3s.dsfukloaleka43p7 \
 --discovery-token-ca-cert-hash sha256:39d02431c3bbe3a054101c4c98fe1502cd668f1c348a58105869af40d069c28d
 
+=================================================================
 
 ##Checking NODE status after you joined worker1 and worker2 – On Master node
 ####TERMINAL OUTPUT Start
@@ -359,6 +386,8 @@ k8worker2.tj.net   NotReady   <none>          31s   v1.26.0
 chris@k8master:~$
 ####TERMINAL OUTPUT End
 
+=================================================================
+
 ####Not ready status is expected, we need to install
 #### Container Network Interface or network add-on plugins
 #### possibly (Flannel, Weave-Net and Calico)
@@ -367,7 +396,7 @@ chris@k8master:~$
 curl https://projectcalico.docs.tigera.io/manifests/calico.yaml -O
 kubectl apply -f calico.yaml
 
-
+=================================================================
 
 
 ##To verify status
@@ -391,6 +420,8 @@ kube-proxy-xp7qb                          1/1     Running    0               21m
 kube-scheduler-k8master.tj.net            1/1     Running    2 (7m57s ago)   41m
 ####TERMINAL OUTPUT End
 ####Keep refreshing the command if status is not in Running state
+
+=================================================================
 
 ###Checking the status of your node
 kubectl get nodes
@@ -419,6 +450,7 @@ strace -eopenat kubectl version
 
 ======================================================================
 ======================================================================
+
 ##### TESTING YOUR DEPLOYMENT
 ########TESTING KUBERNETES INSTALLATION
 ##Testing: Deploy nginx based application and access it
@@ -438,6 +470,8 @@ nginx-app   1/2     2            1           109s
 chris@k8master:~$
 ####TERMINAL OUTPUT End
 
+=================================================================
+
 ##Expose the deployment as NodePort
 kubectl expose deployment nginx-app --type=NodePort --port=80
 ####TERMINAL OUTPUT Start
@@ -446,13 +480,15 @@ service/nginx-app exposed
 chris@k8master:~$
 ####TERMINAL OUTPUT End
 
+=================================================================
+
 ##Run the below commands to view the service status
 kubectl get svc nginx-app
 ####TERMINAL OUTPUT Start
 chris@k8master:~$ kubectl get svc nginx-app
 NAME        TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 nginx-app   NodePort   10.106.118.229   <none>        80:31081/TCP   97s
-
+=================================================================
 ##Run a describe on the service
 kubectl describe svc nginx-app
 ####TERMINAL OUTPUT Start
@@ -476,7 +512,7 @@ External Traffic Policy:  Cluster
 Events:                   <none>
 chris@k8master:~$
 ####TERMINAL OUTPUT End
-
+=================================================================
 ##Testing your deployment is successful from the master
 ##Curl worker1 ip and port
 chris@k8master:~$ curl http://192.168.1.61:31081
@@ -506,6 +542,8 @@ Commercial support is available at
 </html>
 chris@k8master:~$
 ####TERMINAL OUTPUT End
+
+=================================================================
 
 ##Curling worker2 node
 chris@k8master:~$ curl http://192.168.1.62:31081
