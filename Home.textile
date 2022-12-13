@@ -34,12 +34,13 @@ c. Bring up Oracle VM Virtual Box Manager click on “New”
 https://github.com/cjtijerina/k8-createTestBed/blob/main/oracleVMManager1a.png
 
 
+
 d. Create a VM called “master”
 Name: master
 Machine Folder: C:\Users\ubuntu24    ##same directory you created earlier
 Type: Linux
 Version: Ubuntu (64-bit)
-https://github.com/cjtijerina/k8-createTestBed/blob/main/CreateVirtualMachine1b.png
+!https://github.com/cjtijerina/k8-createTestBed/blob/main/CreateVirtualMachine1b.png!
 
 e. Up the memory from default of 1024 to 3024
 f. For Hard Disk choose “Create a virtual disk now”
