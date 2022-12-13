@@ -5,14 +5,18 @@ Can be used to prep for the CKA and CKAD certifications.
 A.	Test Bed Requirements:
 1.	Your laptop – This guide will be for Windows 10/11 users.  (for MAC users – to be continued…)
 2.	Oracle VM Box – download oracle vm box: https://www.virtualbox.org/wiki/Downloads
+
 3.	Ubuntu22.04.1 Server “.iso” image – image name: ubuntu-22.04.1-live-server-amd64.iso
 a.	download site: https://ubuntu.com/download/server
 b.	Note: of course, you can and should grab the latest Ubuntu version. As of this publication 22.04.1 was the latest and greatest.
+
 4.	Your test bed will look like this:
 a.	Master vm  ##Note: In the creation of master vm, you will see “master1” further into this part of the demo, just ignore the 1 when you see it. Think of it as just “master”  
 b.	Worker1 vm
 c.	Worker2 vm
+
 5.	HIGHLY SUGGESTED:  Download MPutty, very good tool so you can copy and paste between nodes.   It will be a struggle to copy and paste between vm’s, so you tons of freedom when Mputty into all 3 vm’s(master, worker1, worker2).  Here is a screen shot of my final setup using Mputty emulator
+[[https://github.com/cjtijerina/k8-createTestBed/blob/main/mputty1a.png]]
 
 
 
