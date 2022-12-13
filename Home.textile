@@ -19,15 +19,6 @@ c.	Worker2 vm
 5.	HIGHLY SUGGESTED:  Download MPutty, very good tool so you can copy and paste between nodes.   It will be a struggle to copy and paste between vm’s, so you tons of freedom when Mputty into all 3 vm’s(master, worker1, worker2).  Here is a screen shot of my final setup using Mputty emulator
 [[https://github.com/cjtijerina/k8-createTestBed/blob/main/mputty1a.png]]
 
-
-
-
-
-
-
-
-
-
 To create a mputty connection to your vm’s, I will show you how to create a connect to master.
 
 
@@ -50,193 +41,86 @@ B.	Setting up your test bed
         a.	Download Ubuntu22.04.1 .iso into your Downloads Folder
         b.	Create a directory called: ubuntu24
 	  Example:  /Users/ubuntu24
+        c.	Bring up Oracle VM Virtual Box Manager click on “New”
+        d.	Create a VM called “master”
+        Name: master
+        Machine Folder: C:\Users\ubuntu24    ##same directory you created earlier
+        Type: Linux
+        Version: Ubuntu (64-bit)
+        e.	Up the memory from default of 1024 to 3024
+        f.	For Hard Disk choose “Create a virtual disk now”
+              i.	Choose for Hard disk file type: VDI
+              ii.	For Storage on physical hard disk, choose: Dynamically allocated
+              iii.	For File location and size up from default value to 20 GB for the “master”
+                        NOTE: use 15GB for worker1 and worker2 node.
+              iv.	Click on Create
+
+        g.	You will see your “master” vm in Powered Off mode
+        h.	We need to make some modifications before we start the “master” vm
+        i.	With master node highlighted in your Oracle VM Virtual Box Manager.  Click on Settings
+        j.	In System -> Processor tab up the Processor from 1 to 3 and click ok
+                NOTE: for worker1 and worker2, choose 2 cpu’s.
+        k.	Click on Network and add a NAT adapter in Adapter 1 tab
+        l.	In the Adapter 2 tab, choose in Attached to: BRIDGED Adapter and leave defaults and click ok.
+        m.	Start your VM from the Oracle VM Virtual Machine Manager.
+        n.	As your master vm is starting, you will be prompted, and this is where you will choose your Ubuntu24.
+        o.	Select Startup Disk page
+        i.	Click on the folder icon and then the + icon on the next page and go to where you download the ubuntu24 .iso file.
+             ii.	A dialogue display will appear.  Follow the prompts and enter the values listed below or in the images.
+                        Choose “Try or Install Ubuntu Server”, it will run for a bit and it will produce a ton of output, you will see green OK’s 
+                        throughout. 
+                        NOTE: toggle through on the open screen using your up and down arrows.  Use Enter when you land on the desired prompt/line/area.
+             iii.	Choose the following while in the Ubuntu install screen.  You will see an orange border.
+                      1.	Language: choose your desired language.  It should be defaulted to English if so, then just it Enter. Arrow up or down to 
+                                your desired language if default is not desired
+
+                      2.	Optional, choose using up and down arrows then hit Enter:
+                              a.	Update to the new installer  ## I choose this, and it will run for a bit.
+                              b.	Continue without updating
+                              c.	Back
+
+                      3.	For Layout and Variant screen, arrow down to Done and hit Enter
+
+                      4.	Choose Ubuntu Server and it should be defaulted and leave other areas in their default mode and choose Done
+
+                      5.	Note your Network connections, you should have two
+                              a.	Enp0s3
+                              b.	Enp0s8
+                              c.	Leave as is and Enter on Done
+
+                      6.	Leave Proxy Address blank which is default Arrow to Done and Enter
+
+                      7.	Leave Mirror address default Arrow to Done and Enter
+
+                      8.	On the Guided storage configuration screen, leave defaults.  Arrow down to Done and click Enter
+
+                      9.	Storage Configuration screen, leave all default values as is, click on Done
+
+                     10.	On the Confirm destructive action screen, arrow to continue and Enter
+
+                     11.	On the Profile Setup screen:
+                              a.	Your Name:  chris
+                              b.	Your server’s name: master
+                              c.	Pick a username: chris
+                              d.	Choose a password: mypassword
+                              e.	Confirm your password: mypassword
+                              f.	Arrow to Done and Enter
+
+                     12.	On the SSH Setup screen, hit Enter when inside the [ ] symbols i.e. [X] .  Arrow down to Done and Enter
+
+                     13.	On the Featured Server Snaps screen, just skip this and arrow down to Done and Enter
+
+                     14.	On the Install Complete, Arrow down to Reboot Now and Enter
+
+                     15.	If ERROR: if you get a “[FAILED] Failed unmounting /cdrom…”, just Enter
+
+                     16.	You will get a big dump of info after rebooting, host keys and such..  Just Enter when the dump stops.  You will end up 
+                                at the master login screen.
+
+                     17.	IMPORTAT:  Repeat “ALL STEPS 2 more times” starting from bullet B2c to B2o to create worker1 and worker2 vm’s. Tip: don’t 
+                                continue on until you’ve completed this bullet 17 step.  Trust me…  
 
 =================================================================
-c.	Bring up Oracle VM Virtual Box Manager click on “New”
-
-
-
-
-
-
-
-
-
-d.	Create a VM called “master”
-
-
-
-
-
-
-
-
-
-Name: master
-Machine Folder: C:\Users\ubuntu24    ##same directory you created earlier
-Type: Linux
-Version: Ubuntu (64-bit)
-e.	Up the memory from default of 1024 to 3024
-
-
-
-
-
-
-
-
-
-f.	For Hard Disk choose “Create a virtual disk now”
-i.	Choose for Hard disk file type: VDI
-ii.	For Storage on physical hard disk, choose: Dynamically allocated
-iii.	For File location and size up from default value to 20 GB for the “master”
-NOTE: use 15GB for worker1 and worker2 node.
-iv.	Click on Create
-
-g.	You will see your “master” vm in Powered Off mode
-
-h.	We need to make some modifications before we start the “master” vm
-
-i.	With master node highlighted in your Oracle VM Virtual Box Manager.  Click on Settings
-
-
-
-
-
-
-
-j.	In System -> Processor tab up the Processor from 1 to 3 and click ok
-NOTE: for worker1 and worker2, choose 2 cpu’s.
-
-
-
-
-
-
-
-
-
-
-k.	Click on Network and add a NAT adapter in Adapter 1 tab
-
-
-
-
-
-
-
-
-
-l.	In the Adapter 2 tab, choose in Attached to: BRIDGED Adapter and leave defaults and click ok.
-
-
-
-
-
-
-
-
-m.	Start your VM from the Oracle VM Virtual Machine Manager.
-n.	As your master vm is starting, you will be prompted, and this is where you will choose your Ubuntu24.
-o.	Select Startup Disk page
-i.	Click on the folder icon and then the + icon on the next page and go to where you download the ubuntu24 .iso file.
-
-
-
-
-
-
-
-
-
-ii.	A dialogue display will appear.  Follow the prompts and enter the values listed below or in the images.
-Choose “Try or Install Ubuntu Server”, it will run for a bit and it will produce a ton of output, you will see green OK’s throughout. 
-NOTE: toggle through on the open screen using your up and down arrows.  Use Enter when you land on the desired prompt/line/area.
-
-
-
-
-
-
-
-
-iii.	Choose the following while in the Ubuntu install screen.  You will see an orange border.
-1.	Language: choose your desired language.  It should be defaulted to English if so, then just it Enter. Arrow up or down to your desired language if default is not desired
-
-2.	Optional, choose using up and down arrows then hit Enter:
-a.	Update to the new installer  ## I choose this, and it will run for a bit.
-b.	Continue without updating
-c.	Back
-
-3.	For Layout and Variant screen, arrow down to Done and hit Enter
-
-4.	Choose Ubuntu Server and it should be defaulted and leave other areas in their default mode and choose Done
-
-5.	Note your Network connections, you should have two
-a.	Enp0s3
-b.	Enp0s8
-c.	Leave as is and Enter on Done
-
-6.	Leave Proxy Address blank which is default Arrow to Done and Enter
-
-7.	Leave Mirror address default Arrow to Done and Enter
-
-8.	On the Guided storage configuration screen, leave defaults.  Arrow down to Done and click Enter
-
-9.	Storage Configuration screen, leave all default values as is, click on Done
-
-10.	On the Confirm destructive action screen, arrow to continue and Enter
-
-11.	On the Profile Setup screen:
-a.	Your Name:  chris
-b.	Your server’s name: master
-c.	Pick a username: chris
-d.	Choose a password: mypassword
-e.	Confirm your password: mypassword
-f.	Arrow to Done and Enter
-
-12.	On the SSH Setup screen, hit Enter when inside the [ ] symbols i.e. [X] .  Arrow down to Done and Enter
-
-13.	On the Featured Server Snaps screen, just skip this and arrow down to Done and Enter
-
-14.	On the Install Complete, Arrow down to Reboot Now and Enter
-
-15.	If ERROR: if you get a “[FAILED] Failed unmounting /cdrom…”, just Enter
-
-16.	You will get a big dump of info after rebooting, host keys and such..  Just Enter when the dump stops.  You will end up at the master login screen.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-17.	IMPORTAT:  Repeat “ALL STEPS 2 more times” starting from bullet B2c to B2o to create worker1 and worker2 vm’s. Tip: don’t continue on until you’ve completed this bullet 17 step.  Trust me…  
-
-
 C.	Installing Kubernetes Cluster:
 Assumptions: You have your master, worker1 and worker2 vm’s are running.
 NOTE: Pay close attention to line items where I mention ON ALL NODES, this means run the command on master, worker1 and worker2
