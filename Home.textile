@@ -134,8 +134,8 @@ at the master login screen.
 --------
 !https://github.com/cjtijerina/k8-createTestBed/blob/main/LoggedIn-3d.png!
 
-17. IMPORTAT:  Repeat “ALL STEPS 2 more times” starting from bullet B2c to B2o to create worker1 and worker2 vm’s. Tip: don’t 
-continue on until you’ve completed this bullet 17 step.  Trust me…  
+17. IMPORTAT:  Repeat “ALL STEPS 2 more times” starting from bullet B.2.c to bullet B.2.16 to create worker1 and worker2 vm’s. Tip: don’t 
+continue on until you’ve completed this bullet 17 step.
 
 =================================================================
 
